@@ -1,0 +1,44 @@
+# EKF(robot_localization): 바퀴 엔코더 + IMU 융합
+#
+# 입력
+#   /wheel/odom (cmd_vel_bridge) : 전진 속도 vx, 옆 속도 vy(항상 0)
+#   /imu/data   (imu_publisher)  : 방향 yaw, 회전 속도 vyaw
+# 출력
+#   odometry/filtered (robot.launch.py에서 /odom으로 이름 변경)
+#   TF odom -> base_link
+
+ekf_filter_node:
+  ros__parameters:
+    frequency: 15.0          # 발행 주기 (Hz)
+    sensor_timeout: 0.5      # 센서 값이 없으면 예측만으로 진행하는 시간
+    two_d_mode: true         # 평면 주행: z, roll, pitch 무시
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom        # 오도메트리 모드 (map -> odom 은 SLAM/AMCL 담당)
+    publish_tf: true
+
+    # 배열 순서: [x, y, z,  roll, pitch, yaw,  vx, vy, vz,  vroll, vpitch, vyaw,  ax, ay, az]
+
+    # 바퀴 엔코더: vx와 vy(=0)만 사용. 회전 속도는 스키드 미끄러짐으로 부정확해서 제외
+    odom0: /wheel/odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, false,
+                   false, false, false]
+    odom0_queue_size: 10
+    odom0_differential: false
+
+    # IMU: yaw와 vyaw 사용
+    imu0: /imu/data
+    imu0_config: [false, false, false,
+                  false, false, true,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_queue_size: 10
+    imu0_differential: false
+    imu0_relative: true      # 시작 방향을 0으로
+    imu0_remove_gravitational_acceleration: false

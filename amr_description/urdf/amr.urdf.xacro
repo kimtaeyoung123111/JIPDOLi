@@ -1,0 +1,321 @@
+<?xml version="1.0"?>
+<!--
+  Yahboom 4WD AMR 로봇 모델 (Jetson Nano, RPLIDAR C1, UM7, C270)
+  - 메시: 전체 조립 모델(섀시 IGS + 직접 모델링한 부품)을 링크별로 나눈 STL (단위 m)
+  - base_link 원점: 앞뒤 바퀴 축 사이, 바퀴 축 높이
+  - 아래 위치 값을 바꾸면 모델과 TF가 함께 바뀜
+-->
+<robot name="amr" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ================= 위치 값 (단위: m, rad) ================= -->
+  <!-- 라이다 스캔 중심 (base_link 기준) -->
+  <xacro:property name="laser_x" value="0.04"/>
+  <xacro:property name="laser_y" value="-0.06"/>
+  <xacro:property name="laser_z" value="0.15"/>
+  <xacro:property name="laser_yaw" value="1.5708"/>
+
+  <!-- C270 렌즈 앞면 중심, 아래로 숙인 각도 -->
+  <xacro:property name="camera_x" value="0.1560"/>
+  <xacro:property name="camera_y" value="0.0000"/>
+  <xacro:property name="camera_z" value="0.0725"/>
+  <xacro:property name="camera_pitch" value="0.2094"/>  <!-- 12도 -->
+
+  <!-- UM7 보드 위치 (표시용. IMU 데이터는 base_link 프레임으로 발행) -->
+  <xacro:property name="imu_x" value="-0.0450"/>
+  <xacro:property name="imu_y" value="-0.0540"/>
+  <xacro:property name="imu_z" value="0.0714"/>
+
+  <!-- 고정값 -->
+  <xacro:property name="axle_height" value="0.0335"/>        <!-- 바닥 -> 바퀴 축 -->
+  <xacro:property name="plate_top_z" value="0.06865"/>     <!-- base_link -> 2층 판 윗면 -->
+  <xacro:property name="lidar_scan_above_bottom" value="0.034"/>  <!-- 라이다 바닥면 -> 스캔 높이 -->
+  <xacro:property name="lidar_post_len" value="${laser_z - lidar_scan_above_bottom - plate_top_z}"/>
+  <xacro:property name="mesh_dir" value="package://amr_description/meshes"/>
+  <!-- ========================================================= -->
+
+  <material name="c_050507"><color rgba="0.020 0.020 0.027 1.0"/></material>
+  <material name="c_111111"><color rgba="0.067 0.067 0.067 1.0"/></material>
+  <material name="c_111114"><color rgba="0.067 0.067 0.078 1.0"/></material>
+  <material name="c_1966d8"><color rgba="0.098 0.400 0.847 1.0"/></material>
+  <material name="c_1972d8"><color rgba="0.098 0.447 0.847 1.0"/></material>
+  <material name="c_197f3f"><color rgba="0.098 0.498 0.247 1.0"/></material>
+  <material name="c_199eea"><color rgba="0.098 0.620 0.918 1.0"/></material>
+  <material name="c_1e1e1e"><color rgba="0.118 0.118 0.118 1.0"/></material>
+  <material name="c_1e1e21"><color rgba="0.118 0.118 0.129 1.0"/></material>
+  <material name="c_1e59d8"><color rgba="0.118 0.349 0.847 1.0"/></material>
+  <material name="c_21472d"><color rgba="0.129 0.278 0.176 1.0"/></material>
+  <material name="c_262626"><color rgba="0.149 0.149 0.149 1.0"/></material>
+  <material name="c_26337f"><color rgba="0.149 0.200 0.498 1.0"/></material>
+  <material name="c_2659d8"><color rgba="0.149 0.349 0.847 1.0"/></material>
+  <material name="c_333333"><color rgba="0.200 0.200 0.200 1.0"/></material>
+  <material name="c_727277"><color rgba="0.447 0.447 0.467 1.0"/></material>
+  <material name="c_8c8e93"><color rgba="0.549 0.557 0.576 1.0"/></material>
+  <material name="c_9999a0"><color rgba="0.600 0.600 0.627 1.0"/></material>
+  <material name="c_bcbcc4"><color rgba="0.737 0.737 0.769 1.0"/></material>
+  <material name="c_bfbfc6"><color rgba="0.749 0.749 0.776 1.0"/></material>
+  <material name="c_c6c6cc"><color rgba="0.776 0.776 0.800 1.0"/></material>
+  <material name="c_d8ad3f"><color rgba="0.847 0.678 0.247 1.0"/></material>
+  <material name="c_e5e5d8"><color rgba="0.898 0.898 0.847 1.0"/></material>
+  <material name="c_e5e5e5"><color rgba="0.898 0.898 0.898 1.0"/></material>
+  <material name="c_edede5"><color rgba="0.929 0.929 0.898 1.0"/></material>
+  <material name="c_f4771e"><color rgba="0.957 0.467 0.118 1.0"/></material>
+  <material name="brass"><color rgba="0.85 0.68 0.25 1.0"/></material>
+
+  <!-- ===== 차체 ===== -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_00.stl"/></geometry>
+      <material name="c_111111"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_01.stl"/></geometry>
+      <material name="c_111111"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_02.stl"/></geometry>
+      <material name="c_111114"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_03.stl"/></geometry>
+      <material name="c_1e1e1e"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_04.stl"/></geometry>
+      <material name="c_1e1e1e"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_05.stl"/></geometry>
+      <material name="c_1e1e21"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_06.stl"/></geometry>
+      <material name="c_1e1e21"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_07.stl"/></geometry>
+      <material name="c_1e59d8"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_08.stl"/></geometry>
+      <material name="c_1966d8"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_09.stl"/></geometry>
+      <material name="c_1972d8"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_10.stl"/></geometry>
+      <material name="c_197f3f"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_11.stl"/></geometry>
+      <material name="c_199eea"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_12.stl"/></geometry>
+      <material name="c_262626"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_13.stl"/></geometry>
+      <material name="c_21472d"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_14.stl"/></geometry>
+      <material name="c_2659d8"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_15.stl"/></geometry>
+      <material name="c_333333"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_16.stl"/></geometry>
+      <material name="c_727277"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_17.stl"/></geometry>
+      <material name="c_9999a0"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_18.stl"/></geometry>
+      <material name="c_bcbcc4"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_19.stl"/></geometry>
+      <material name="c_bfbfc6"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_20.stl"/></geometry>
+      <material name="c_bfbfc6"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_21.stl"/></geometry>
+      <material name="c_c6c6cc"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_22.stl"/></geometry>
+      <material name="c_d8ad3f"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_23.stl"/></geometry>
+      <material name="c_d8ad3f"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_24.stl"/></geometry>
+      <material name="c_e5e5e5"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_25.stl"/></geometry>
+      <material name="c_f4771e"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/base_link_26.stl"/></geometry>
+      <material name="c_edede5"/>
+    </visual>
+    <collision>
+      <origin xyz="0.006 0 0.0176" rpy="0 0 0"/>
+      <geometry><box size="0.228 0.148 0.1022"/></geometry>
+    </collision>
+  </link>
+
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_footprint"/>
+    <origin xyz="0 0 ${-axle_height}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===== RPLIDAR C1 (기둥 길이는 laser_z로 계산) ===== -->
+  <xacro:macro name="lidar_post" params="px py">
+    <visual>
+      <origin xyz="${px} ${py} ${-lidar_scan_above_bottom - lidar_post_len / 2}" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.003" length="${lidar_post_len}"/></geometry>
+      <material name="brass"/>
+    </visual>
+  </xacro:macro>
+  <link name="laser">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/laser_00.stl"/></geometry>
+      <material name="c_050507"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/laser_01.stl"/></geometry>
+      <material name="c_111111"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/laser_02.stl"/></geometry>
+      <material name="c_111114"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/laser_03.stl"/></geometry>
+      <material name="c_1e1e1e"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/laser_04.stl"/></geometry>
+      <material name="c_8c8e93"/>
+    </visual>
+    <xacro:lidar_post px="0.0215" py="0.0215"/>
+    <xacro:lidar_post px="0.0215" py="-0.0215"/>
+    <xacro:lidar_post px="-0.0215" py="0.0215"/>
+    <xacro:lidar_post px="-0.0215" py="-0.0215"/>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="${laser_x} ${laser_y} ${laser_z}" rpy="0 0 ${laser_yaw}"/>
+  </joint>
+
+  <!-- ===== Logitech C270 ===== -->
+  <link name="camera_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/camera_link_00.stl"/></geometry>
+      <material name="c_050507"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/camera_link_01.stl"/></geometry>
+      <material name="c_111111"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/camera_link_02.stl"/></geometry>
+      <material name="c_26337f"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/camera_link_03.stl"/></geometry>
+      <material name="c_8c8e93"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/camera_link_04.stl"/></geometry>
+      <material name="c_e5e5e5"/>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="${camera_x} ${camera_y} ${camera_z}" rpy="0 ${camera_pitch} 0"/>
+  </joint>
+
+  <!-- ===== UM7 IMU ===== -->
+  <link name="imu_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/imu_link_00.stl"/></geometry>
+      <material name="c_111114"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/imu_link_01.stl"/></geometry>
+      <material name="c_333333"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/imu_link_02.stl"/></geometry>
+      <material name="c_e5e5d8"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/imu_link_03.stl"/></geometry>
+      <material name="c_edede5"/>
+    </visual>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="${imu_x} ${imu_y} ${imu_z}" rpy="0 0 0"/>
+  </joint>
+</robot>
