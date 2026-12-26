@@ -19,7 +19,7 @@ ROS 2 Jazzy 기반으로, 젯슨은 센서와 모터를 담당하고 노트북�
 ## JIPDOLI 사진
 
 <img width="4093" height="3580" alt="JIPDOLI 위" src="https://github.com/user-attachments/assets/46d86fc7-7a4b-4328-93fb-2e553ade49b4" />
-
+<img width="2576" height="2175" alt="JIPDOLI 측면" src="https://github.com/user-attachments/assets/bfa3de40-8e74-41a1-a02c-c1f7defc2412" />
 
 
 
