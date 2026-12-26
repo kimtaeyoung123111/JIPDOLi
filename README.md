@@ -16,6 +16,13 @@ ROS 2 Jazzy 기반으로, 젯슨은 센서와 모터를 담당하고 노트북�
 | IMU | Redshift Labs UM7 | 40핀 UART (`/dev/ttyTHS1`) |
 | 원격 PC | 노트북, Ubuntu 24.04 + ROS 2 Jazzy | 젯슨과 같은 Wi-Fi |
 
+## JIPDOLI 사진
+
+<img width="4093" height="3580" alt="JIPDOLI 위" src="https://github.com/user-attachments/assets/46d86fc7-7a4b-4328-93fb-2e553ade49b4" />
+
+
+
+
 ## 시스템 구성
 
 Jetson Nano에서 Nav2를 함께 돌리면 주행 중 CPU 100%로 Nav2가 멈췄다.
