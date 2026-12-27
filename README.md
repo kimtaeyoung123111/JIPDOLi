@@ -85,7 +85,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 # 2) 워크스페이스에 코드 받기 (젯슨 본체의 ~/ros2_ws 가 컨테이너에 공유됨)
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
-git clone <https://github.com/kimtaeyoung123111/JIPDOLi>
+git clone https://github.com/kimtaeyoung123111/JIPDOLi
 git clone https://github.com/Slamtec/sllidar_ros2.git
 
 # 3) 컨테이너 생성 후 진입
@@ -110,7 +110,7 @@ echo "source /root/ros2_ws/install/setup.bash" >> ~/.bashrc
 
 ```bash
 sudo apt install ros-jazzy-navigation2 ros-jazzy-nav2-bringup
-mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src && git clone <(https://github.com/kimtaeyoung123111/JIPDOLi)>
+mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src && git clone https://github.com/kimtaeyoung123111/JIPDOLi
 cd ~/ros2_ws && colcon build --packages-select amr_description
 source ~/ros2_ws/install/setup.bash
 ```
